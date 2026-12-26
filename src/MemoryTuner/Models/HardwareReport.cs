@@ -9,7 +9,7 @@ public sealed class HardwareReport
     public BiosInfo? Bios { get; set; }
     public List<GpuInfo> Gpus { get; set; } = [];
     public List<MemoryModuleInfo> MemoryModules { get; set; } = [];
-    public List<string> Warnings { get; set; } = [];
+    public List<string> Warnings { get; set; } = [];\n    public SpdReport? ImportedSpdReport { get; set; }
 }
 public sealed class CpuInfo
 {
