@@ -1,10 +1,11 @@
 # Architecture
 
-## Current 0.1.0
-- WPF presentation layer.
+## Current 0.2.0
+- WPF presentation layer with dark theme and explicit read-only status.
 - HardwareScanner: read-only WMI queries to Win32_Processor, Win32_BaseBoard, Win32_BIOS, Win32_VideoController and Win32_PhysicalMemory.
-- HardwareReport domain model.
+- HardwareReport domain model with separate WMI/SMBIOS memory fields and identifiers.
 - JSON report exporter.
+- Duplicate WMI/SMBIOS slot labels are surfaced as ambiguous; records are preserved and no physical slot positions are guessed.
 
 ## Planned adapters
 1. SPD HTML importer for user-exported Thaiphoon Burner reports.
@@ -15,4 +16,11 @@
 6. BIOS profile exporter: values and instructions only; no BIOS write in read-only mode.
 
 ## Data quality
-Every future property should carry source, timestamp and confidence. Never infer DRAM IC solely from DIMM brand. WMI reported configured speed is not a substitute for live MCLK/UCLK/FCLK telemetry. Sensor readings cannot certify PSU health.
+- ConfiguredClockMHz and SmbiosReportedSpeedMHz are sourced from Windows WMI Win32_PhysicalMemory. They are not direct SPD reads and are not live MCLK/UCLK/FCLK telemetry.
+- SPD-rated profile values must only be populated by a genuine SPD source/import and must retain the source report and confidence.
+- DeviceLocator, BankLabel, DeviceID and Tag are SMBIOS/WMI identifiers. Firmware may duplicate or omit them; MemoryTuner warns about duplicate locators and does not invent physical slot positions.
+- Never infer DRAM IC solely from DIMM brand or part number without a validated database match.
+- Sensor readings cannot certify PSU health.
+
+## Safety
+The application does not write BIOS, SPD, SMBus or EEPROM settings. Future tuning recommendations remain advisory and require user confirmation outside the application.
