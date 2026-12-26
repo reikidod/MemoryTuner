@@ -1,8 +1,1 @@
-# MemoryTuner v0.1.0
-
-Initial read-only Windows hardware scanner release.
-
-- WMI inventory: CPU, motherboard, BIOS, GPU and physical memory modules.
-- Dark WPF interface.
-- JSON hardware report export.
-- No BIOS, SPD, SMBus or voltage/frequency writes.
+# MemoryTuner v0.3.0\n\n- Adds offline import of Thaiphoon Burner HTML/text reports.\n- Extracts only explicitly labelled SPD fields and preserves unknown values.\n- Shows extraction confidence and warnings; does not infer DRAM IC or Rank from the module brand.\n- Remains read-only: no SPD, SMBus, EEPROM or BIOS writes.\n
