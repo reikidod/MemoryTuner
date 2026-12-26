@@ -45,7 +45,7 @@ public partial class MainWindow : Window
         ImportSpdButton.IsEnabled = false; StatusText.Text = "Импорт SPD-отчёта…";
         try
         {
-            spdReport = await spdImporter.ImportAsync(d.FileName);
+            spdReport = await spdImporter.ImportAsync(d.FileName);\n            if (report is not null) report.ImportedSpdReport = spdReport;
             SpdSourceText.Text = $"Источник: {spdReport.SourceFile} • {spdReport.ImportedAtUtc.ToLocalTime():yyyy-MM-dd HH:mm:ss}";
             SpdConfidenceText.Text = $"Достоверность извлечения: {spdReport.Confidence}";
             SpdDetailsText.Text = string.Join(Environment.NewLine, new[]
