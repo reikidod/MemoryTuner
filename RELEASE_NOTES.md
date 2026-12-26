@@ -1,8 +1,3 @@
-# MemoryTuner v0.1.0
+# MemoryTuner v0.1.1
 
-Initial read-only Windows hardware scanner release.
-
-- WMI inventory: CPU, motherboard, BIOS, GPU and physical memory modules.
-- Dark WPF interface.
-- JSON hardware report export.
-- No BIOS, SPD, SMBus or voltage/frequency writes.
+Build-verified source revision. Fixes JSON export compilation and pins the release tag to the exact tested source commit.
