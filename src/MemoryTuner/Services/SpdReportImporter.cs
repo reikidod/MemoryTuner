@@ -14,7 +14,7 @@ public sealed class SpdReportImporter
     public async Task<SpdReport> ImportAsync(string path, CancellationToken cancellationToken = default)
     {
         var ext = Path.GetExtension(path).ToLowerInvariant();
-        if (ext is not (".html" or ".htm" or ".txt" or ".log"))
+        if (!new[] { ".html", ".htm", ".txt", ".log" }.Contains(ext, StringComparer.OrdinalIgnoreCase))
             throw new InvalidDataException("Поддерживаются .html, .htm, .txt и .log. Бинарные SPD-дампы пока не поддерживаются.");
         var raw = await File.ReadAllTextAsync(path, Encoding.UTF8, cancellationToken);
         if (string.IsNullOrWhiteSpace(raw)) throw new InvalidDataException("Файл пуст.");
