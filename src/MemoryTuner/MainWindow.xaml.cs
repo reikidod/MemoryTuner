@@ -45,18 +45,21 @@ public partial class MainWindow : Window
         ImportSpdButton.IsEnabled = false; StatusText.Text = "Импорт SPD-отчёта…";
         try
         {
-            spdReport = await spdImporter.ImportAsync(d.FileName);\n            if (report is not null) report.ImportedSpdReport = spdReport;
+            spdReport = await spdImporter.ImportAsync(d.FileName);
+            if (report is not null) report.ImportedSpdReport = spdReport;
             SpdSourceText.Text = $"Источник: {spdReport.SourceFile} • {spdReport.ImportedAtUtc.ToLocalTime():yyyy-MM-dd HH:mm:ss}";
             SpdConfidenceText.Text = $"Достоверность извлечения: {spdReport.Confidence}";
-            SpdDetailsText.Text = string.Join(Environment.NewLine, new[]
+            var details = new List<string>
             {
                 $"Производитель модуля: {spdReport.ModuleManufacturer}", $"Part Number: {spdReport.ModulePartNumber}",
                 $"Ёмкость: {spdReport.ModuleCapacity}", $"Тип модуля: {spdReport.ModuleType}", $"Версия SPD: {spdReport.SpdRevision}",
                 $"Производитель DRAM: {spdReport.DramManufacturer}", $"Ревизия / die: {spdReport.DramDieRevision}",
                 $"Плотность DRAM: {spdReport.DramDensity}", $"Организация: {spdReport.ModuleOrganization}",
                 $"Количество Rank: {spdReport.RankCount}", $"XMP: {spdReport.XmpProfile} • {spdReport.XmpFrequency} • {spdReport.XmpTimings} • {spdReport.XmpVoltage}",
-                "", "Предупреждения:", ..spdReport.Warnings.Select(x => "• " + x)
-            });
+                "", "Предупреждения:"
+            };
+            details.AddRange(spdReport.Warnings.Select(x => "• " + x));
+            SpdDetailsText.Text = string.Join(Environment.NewLine, details);
             StatusText.Text = "SPD-отчёт импортирован"; WarningText.Text = "Импорт офлайн. Значения требуют сверки с исходным отчётом.";
         }
         catch (Exception ex) { StatusText.Text = "Ошибка импорта SPD"; WarningText.Text = ex.Message; }
