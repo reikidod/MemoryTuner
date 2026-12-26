@@ -1,0 +1,30 @@
+name: Build and publish Windows release
+on:
+  push:
+    branches:
+      - "release/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore .\MemoryTuner.sln
+      - name: Build
+        run: dotnet build .\MemoryTuner.sln -c Release --no-restore
+      - name: Publish self-contained x64
+        run: dotnet publish .\src\MemoryTuner\MemoryTuner.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o .\artifacts\publish
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path .\artifacts\publish\* -DestinationPath .\artifacts\MemoryTuner-win-x64.zip
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: gh release create v0.1.0 .\artifacts\MemoryTuner-win-x64.zip --repo ${{ github.repository }} --title "MemoryTuner v0.1.0" --notes "Initial Windows x64 read-only hardware scanner with WMI inventory, dark WPF UI and JSON export."
